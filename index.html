@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b27">
+<meta name="description" content="Open engineering calculator for estimating solar water heating and analysing measured collector performance.">
+<title>SolarTherm | Solar Water Heater Calculator</title>
+<style>
+:root{color-scheme:light;--ink:#14322b;--muted:#5c6e66;--line:#dbe2d6;--paper:#f4f5ed;--white:#fffef8;--deep:#102b27;--green:#26735c;--gold:#f1bf66;--radius:21px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #bc7a1d;outline-offset:3px}a{color:var(--green)}[hidden]{display:none!important}.shell{max-width:1140px;width:calc(100% - 48px);margin:auto}.top{background:var(--deep);color:#fff}.top-inner{display:flex;justify-content:space-between;align-items:center;padding:16px 0}.brand{display:flex;gap:11px;color:#fff;text-decoration:none;align-items:center;font-weight:800;line-height:1.1;font-size:25px;letter-spacing:-1px}.brand-icon{width:41px;height:41px;background:var(--gold);border-radius:13px;display:grid;place-items:center;color:var(--deep);font-size:25px}.brand-accent{color:var(--gold)}.brand small{display:block;font-size:8px;color:#a7c0b5;letter-spacing:2px;margin-top:5px}.version{color:#bbd0c4;font-size:11px;letter-spacing:1.5px;font-weight:700}.hero{background:var(--deep);padding:39px 42px;border-radius:0 0 30px 30px;color:#f8f9ee;display:grid;grid-template-columns:1fr 240px;gap:30px;align-items:center;margin-bottom:26px}.eyebrow,.section-tag{font-size:10px;font-weight:800;letter-spacing:1.5px;margin:0 0 9px}.eyebrow{color:#bbd3c4}.dot{display:inline-block;width:8px;height:8px;background:var(--gold);border-radius:50%;margin-right:5px}.hero h1{font-family:Georgia,serif;font-size:clamp(31px,5vw,55px);font-weight:500;letter-spacing:-1.7px;line-height:1.05;margin:0}.hero h1 em{font-style:normal;color:var(--gold)}.intro{max-width:580px;color:#d0ded4;font-size:15px;margin:17px 0 0}.hero-art{width:100%;max-width:240px;justify-self:center}.tabs{display:flex;gap:10px;padding-bottom:18px}.tabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 10px;font-weight:700;color:var(--muted);background:#e9ece2;border:1px solid var(--line);border-radius:14px}.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}.tab-num{font-variant-numeric:tabular-nums;font-weight:800;font-size:11px;border:1px solid currentColor;border-radius:6px;padding:1px 5px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px;align-items:start}.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:25px;box-shadow:0 5px 20px #24322b08}.card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.section-tag{color:var(--green)}h2{font-size:23px;line-height:1.19;margin:0;letter-spacing:-.7px}h3{font-size:15px;margin:0 0 8px}.text-btn{border:0;background:none;color:var(--green);font-weight:700;padding:5px 8px;border-radius:8px}.subtle{color:var(--muted);font-size:13px;margin:11px 0 13px}.preset-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.preset-row button{border:1px solid var(--line);background:#f2f4e9;border-radius:20px;padding:6px 10px;color:var(--ink);font-size:12px;font-weight:600}.preset-row button:hover,.secondary:hover{border-color:var(--green)}fieldset{border:0;padding:0;margin:0 0 19px;min-width:0}legend{font-weight:800;font-size:12px;border-top:1px solid var(--line);padding:12px 0 10px;width:100%;color:#45635a;letter-spacing:.25px}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.fields label{display:flex;flex-direction:column;gap:3px;font-weight:650;font-size:12px;min-width:0;line-height:1.2}.unit{color:var(--muted);font-size:10px;font-weight:500;letter-spacing:.2px}.fields input{border:1px solid #c8d4c9;background:#fffefc;color:var(--ink);width:100%;border-radius:9px;padding:10px;font-weight:650;font-size:16px;min-height:44px}.fields small{font-size:10px;color:var(--muted);font-weight:400;line-height:1.4}.primary,.secondary{width:100%;border-radius:12px;padding:13px 15px;font-weight:750;font-size:14px}.primary{display:flex;justify-content:space-between;background:var(--deep);color:#fff;border:1px solid var(--deep)}.primary:hover{background:#1b4439}.secondary{background:transparent;color:var(--green);border:1px solid #c7d9cb;margin-top:18px}.secondary:disabled{opacity:.45;cursor:not-allowed}.status{font-size:10px;border-radius:30px;background:#e5f1e6;color:#27614c;padding:5px 9px;white-space:nowrap;font-weight:750}.status.stale{background:#f9e7bc;color:#784d14}.coverage{display:grid;grid-template-columns:145px 1fr;gap:20px;align-items:center;background:#e8eee5;border-radius:16px;margin:20px 0 15px;padding:17px}.ring{--progress:0%;width:135px;aspect-ratio:1;border-radius:50%;background:conic-gradient(var(--green) var(--progress),#d0d9cd 0);display:grid;place-items:center}.ring>div{width:108px;aspect-ratio:1;border-radius:50%;background:#f7f9f2;display:grid;align-content:center;text-align:center}.ring strong{font-size:30px;line-height:1.2;letter-spacing:-1px}.ring small{font-size:10px;color:var(--muted)}.label{font-size:12px;color:var(--muted);font-weight:700;margin:0 0 7px}.coverage-summary{font:500 23px/1.15 Georgia,serif;margin:0 0 6px}.coverage small{color:var(--muted);font-size:11px}.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics>div{border:1px solid var(--line);padding:13px;border-radius:13px;min-width:0}.metrics span,.metrics small{display:block;color:var(--muted);font-size:11px}.metrics strong{display:block;font-size:27px;letter-spacing:-.8px;line-height:1.2;margin:6px 0 3px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metrics .solar-metric{background:#edf4e8;border-color:#c3d7c1}.balance{margin:19px 0}.balance-head{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);font-weight:750}.bar{height:12px;display:flex;border-radius:10px;overflow:hidden;background:#e0e3d8;margin:7px 0}.bar span:first-child{background:var(--green)}.bar span:last-child{background:#edba69}.balance p{font-size:11px;color:var(--muted);margin:5px 0}.detail h3{border-top:1px solid var(--line);padding-top:13px}.detail dl{margin:0}.detail dl>div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}.detail dt{color:var(--muted)}.detail dd{margin:0;font-weight:700;text-align:right;white-space:nowrap}.savings{margin-top:18px;background:#f9edcc;border-radius:13px;padding:15px}.savings span,.savings small{display:block;color:#64532c;font-size:12px}.savings strong{display:block;font-size:28px;letter-spacing:-.8px}.savings small+small{font-size:10px;margin-top:5px}.lab-hero{margin:20px 0 15px;background:#e8eee5;padding:24px;border-radius:15px}.lab-hero span,.lab-hero small{display:block;color:var(--muted);font-size:13px}.lab-hero strong{display:block;font-size:clamp(35px,6vw,55px);line-height:1.25;letter-spacing:-1.5px;color:var(--green);overflow-wrap:anywhere}.formula-box{background:#f0f3e9;padding:14px;border-radius:12px;margin-top:17px}.formula-box strong{font-size:13px}.formula-box code{display:block;margin:8px 0;font-size:13px}.formula-box p{font-size:12px;color:var(--muted);margin:8px 0 0}.error,.warning{color:#8e2a20;background:#fbe8de;border-radius:10px;padding:10px;font-size:12px;font-weight:600;margin:12px 0}.warning{color:#754b14;background:#f8edcf}.method{margin:35px 0 40px}.method h2{font-family:Georgia,serif;font-size:30px;font-weight:500;letter-spacing:-.7px}.method-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:19px 0}.method-grid article{border:1px solid var(--line);border-radius:15px;padding:17px;background:var(--white)}.method-index{display:block;font-size:12px;color:var(--green);font-weight:800;margin-bottom:7px}.method code{font-size:12px;white-space:normal;overflow-wrap:anywhere;color:var(--green)}.method p{font-size:13px;color:var(--muted);margin:10px 0 0}.method .section-tag{font-size:10px}.method details{padding:12px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:720}.method ul{font-size:13px;padding-left:20px;color:var(--muted)}.footer-inner{display:flex;justify-content:space-between;gap:12px;padding:19px 0;font-size:11px;color:#d5e2d9}footer{background:var(--deep)}@media(max-width:820px){.grid{grid-template-columns:1fr}.hero{grid-template-columns:1fr 180px;padding:28px}.hero-art{max-width:180px}.card{padding:22px}.method-grid{grid-template-columns:1fr}.method-grid article{padding:15px}}@media(max-width:520px){.shell{width:calc(100% - 28px)}.hero{display:block;padding:23px 19px;border-radius:0 0 22px 22px}.hero-art{display:none}.intro{font-size:13px}.brand{font-size:22px}.brand-icon{width:37px;height:37px}.version{font-size:9px}.tabs{gap:6px;padding-bottom:12px}.tabs button{font-size:12px;gap:5px;padding:12px 7px}.tab-num{font-size:9px}.card{padding:16px;border-radius:16px}.card-head h2{font-size:19px}.coverage{grid-template-columns:99px 1fr;gap:12px;padding:12px}.ring{width:98px}.ring>div{width:78px}.ring strong{font-size:23px}.ring small{font-size:9px}.coverage-summary{font-size:19px}.fields{gap:12px 10px}.metrics strong{font-size:23px}.metrics>div{padding:11px}.detail dl>div{font-size:12px}.footer-inner{flex-direction:column;gap:3px}}
+@media(max-width:340px){.fields{grid-template-columns:1fr}.coverage{grid-template-columns:1fr;text-align:center}.ring{margin:auto}.metrics{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.bar span{transition:width .2s}}
+
+</style>
+
+
+</head>
+<body id="top">
+<header class="top"><div class="shell top-inner">
+  <a class="brand" href="#top"><span class="brand-icon" aria-hidden="true">☀</span><span>solar<span class="brand-accent">therm</span><small>OPEN ENGINEERING TOOLS</small></span></a>
+  <span class="version">v1.0 · SI UNITS</span>
+</div></header>
+<main class="shell">
+<section class="hero">
+  <div><p class="eyebrow"><span class="dot"></span> SOLAR THERMAL ENGINEERING</p><h1>Heat from the sun.<br><em>Measure what matters.</em></h1>
+  <p class="intro">Estimate daily hot-water energy demand or analyse an experimental collector. Built for mechanical engineering students, researchers and curious homeowners.</p></div>
+  <svg viewBox="0 0 240 180" class="hero-art" role="img" aria-label="Diagram of sunshine reaching a tilted solar collector and a hot water tank">
+    <circle cx="176" cy="39" r="22" fill="#f7c96d"/><g stroke="#f7c96d" stroke-width="2.5" stroke-linecap="round"><path d="M176 8v-6m0 74v-6m-31-31h-7m76 0h-7m-53-22-6-6m54 54-6-6m0-42 6-6m-54 54 6-6"/></g>
+    <g fill="none" stroke="#f7c96d" stroke-width="2" stroke-dasharray="4 5"><path d="m149 61-59 32m78-26-54 39m74-35-45 43"/></g>
+    <path d="m31 123 48-80 79 31-46 80z" fill="#2f5e52" stroke="#7fa99a" stroke-width="2"/>
+    <g stroke="#91c0ab" stroke-width="1"><path d="m46 99 78 31M61 74l78 31M57 134l48-80M85 144l48-80"/></g>
+    <path d="M71 140v21h80" fill="none" stroke="#7fa99a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M116 150h36v-44h45" fill="none" stroke="#f0a34e" stroke-width="4" stroke-linecap="round"/>
+    <rect x="185" y="90" width="40" height="69" rx="18" fill="#e7e1c3" stroke="#f7c96d" stroke-width="2"/>
+    <path d="M193 124h24" stroke="#be793c" stroke-width="2" stroke-dasharray="3 3"/><path d="M205 98v18" stroke="#be793c" stroke-width="2" stroke-linecap="round"/>
+    <path d="M16 164h216" stroke="#709c8e" stroke-width="1" opacity=".5"/>
+  </svg>
+</section>
+<div class="workspace">
+<nav class="tabs" role="tablist" aria-label="Calculator mode">
+  <button id="daily-tab" role="tab" aria-selected="true" aria-controls="daily-panel" data-mode="daily" tabindex="0"><span class="tab-num">01</span> Daily energy estimate</button>
+  <button id="experiment-tab" role="tab" aria-selected="false" aria-controls="experiment-panel" data-mode="experiment" tabindex="-1"><span class="tab-num">02</span> Experimental flow test</button>
+</nav>
+
+<section class="panel" id="daily-panel" role="tabpanel" aria-labelledby="daily-tab">
+<div class="grid">
+  <form id="daily-form" class="card inputs" novalidate>
+    <div class="card-head"><div><p class="section-tag">INPUT PARAMETERS</p><h2>Daily operating conditions</h2></div><button type="button" class="text-btn" data-reset="daily">Reset</button></div>
+    <p class="subtle">Use representative daily values, not peak irradiance. Try a preset.</p>
+    <div class="preset-row" aria-label="Example scenarios">
+      <button type="button" data-preset="home">Family home</button><button type="button" data-preset="cloudy">Low sunlight</button><button type="button" data-preset="large">Large collector</button>
+    </div>
+    <fieldset><legend>01 / Water demand</legend><div class="fields">
+      <label>Hot water volume <span class="unit">L/day</span><input name="volume" type="number" min="0.1" max="100000" step="any" value="150" required><small>Total heated water per day</small></label>
+      <label>Inlet temperature <span class="unit">°C</span><input name="inlet" type="number" min="0" max="98" step="any" value="25" required></label>
+      <label>Target temperature <span class="unit">°C</span><input name="target" type="number" min="1" max="99" step="any" value="55" required></label>
+    </div></fieldset>
+    <fieldset><legend>02 / Solar collector</legend><div class="fields">
+      <label>Collector area <span class="unit">m²</span><input name="area" type="number" min="0.01" max="10000" step="any" value="2" required></label>
+      <label>Daily irradiation <span class="unit">kWh/m²/day</span><input name="sun" type="number" min="0" max="15" step="any" value="5" required><small>On the collector plane</small></label>
+      <label>Net thermal efficiency <span class="unit">%</span><input name="eta" type="number" min="0" max="100" step="any" value="40" required><small>Includes estimated system heat losses</small></label>
+    </div></fieldset>
+    <fieldset><legend>03 / Optional energy cost</legend><div class="fields">
+      <label>Backup heater efficiency <span class="unit">%</span><input name="backupEta" type="number" min="1" max="100" step="any" value="95" required></label>
+      <label>Electricity tariff <span class="unit">₹/kWh</span><input name="tariff" type="number" min="0" max="1000" step="any" value="7" required><small>Illustrative; enter your actual rate</small></label>
+      <label>Equivalent days <span class="unit">days</span><input name="days" type="number" min="1" max="31" step="1" value="30" required></label>
+    </div></fieldset>
+    <p class="error" id="daily-error" role="alert" hidden></p>
+    <button type="submit" class="primary">Calculate performance <span aria-hidden="true">→</span></button>
+  </form>
+  <div class="card results">
+    <div class="card-head"><div><p class="section-tag">ESTIMATED RESULTS</p><h2>Energy balance</h2></div><span class="status" id="daily-status">Calculated</span></div>
+    <div id="daily-output" aria-live="polite">
+      <div class="coverage">
+        <div class="ring" id="coverage-ring"><div><strong id="solarFraction">—</strong><small>solar fraction</small></div></div>
+        <div><p class="label">Demand met by solar</p><p id="coverage-summary" class="coverage-summary">—</p><small id="coverage-note">Remaining demand requires backup heat.</small></div>
+      </div>
+      <div class="metrics">
+        <div><span>Heat demand</span><strong id="demand">—</strong><small>kWh thermal/day</small></div>
+        <div class="solar-metric"><span>Solar heat used</span><strong id="used">—</strong><small>kWh thermal/day</small></div>
+        <div><span>Backup heat</span><strong id="backup">—</strong><small>kWh thermal/day</small></div>
+        <div><span>Equivalent water temp.</span><strong id="equivalentTemp">—</strong><small>°C · before backup, capped at target</small></div>
+      </div>
+      <div class="balance"><div class="balance-head"><span>Solar</span><span>Backup</span></div><div class="bar" aria-hidden="true"><span id="solar-bar"></span><span id="backup-bar"></span></div><p id="balance-caption"></p></div>
+      <div class="detail"><h3>System breakdown</h3><dl>
+        <div><dt>Incident solar energy</dt><dd id="incident">—</dd></div>
+        <div><dt>Net solar heat available</dt><dd id="collected">—</dd></div>
+        <div><dt>Unused solar potential</dt><dd id="excess">—</dd></div>
+        <div><dt>Area for full daily load</dt><dd id="requiredArea">—</dd></div>
+        <div><dt>Backup electricity required</dt><dd id="backupElectricity">—</dd></div>
+      </dl></div>
+      <div class="savings"><span>Illustrative monthly electricity savings</span><strong id="monthlySavings">—</strong><small id="monthlyElectricity">—</small><small>Assumes the same conditions each day; excludes pump energy and fixed charges.</small></div>
+    </div>
+    <button type="button" class="secondary" data-export="daily">↓ Download result (CSV)</button>
+  </div>
+</div></section>
+<section class="panel" id="experiment-panel" role="tabpanel" aria-labelledby="experiment-tab" hidden>
+<div class="grid">
+  <form id="experiment-form" class="card inputs" novalidate>
+    <div class="card-head"><div><p class="section-tag">LAB MODE</p><h2>Measured collector readings</h2></div><button type="button" class="text-btn" data-reset="experiment">Reset</button></div>
+    <p class="subtle">Use simultaneous, steady-state measurements from your collector. Suitable for comparing flat plate or serpentine tube test runs.</p>
+    <fieldset><legend>01 / Fluid measurements</legend><div class="fields">
+      <label>Flow rate <span class="unit">L/min</span><input name="flow" type="number" min="0" step="any" value="1.5" required></label>
+      <label>Inlet temperature <span class="unit">°C</span><input name="inlet" type="number" min="0" max="99" step="any" value="25" required></label>
+      <label>Outlet temperature <span class="unit">°C</span><input name="outlet" type="number" min="0" max="99" step="any" value="33" required></label>
+    </div></fieldset>
+    <fieldset><legend>02 / Solar measurements</legend><div class="fields">
+      <label>Collector area <span class="unit">m²</span><input name="area" type="number" min="0.01" step="any" value="2" required></label>
+      <label>Solar irradiance <span class="unit">W/m²</span><input name="irradiance" type="number" min="0" step="any" value="800" required><small>Measure on collector plane</small></label>
+    </div></fieldset>
+    <p class="error" id="experiment-error" role="alert" hidden></p>
+    <button type="submit" class="primary">Calculate experiment <span aria-hidden="true">→</span></button>
+  </form>
+  <div class="card results">
+    <div class="card-head"><div><p class="section-tag">MEASURED PERFORMANCE</p><h2>Collector heat transfer</h2></div><span class="status" id="experiment-status">Calculated</span></div>
+    <div id="experiment-output" aria-live="polite">
+      <div class="lab-hero"><span>Instantaneous thermal efficiency</span><strong id="efficiency">—</strong><small>Useful heat rate ÷ incident solar power</small></div>
+      <div class="metrics">
+        <div class="solar-metric"><span>Useful heat rate</span><strong id="power">—</strong><small>W thermal</small></div>
+        <div><span>Incident solar power</span><strong id="incidentPower">—</strong><small>W solar</small></div>
+        <div><span>Temperature rise</span><strong id="deltaT">—</strong><small>°C</small></div>
+        <div><span>Mass flow rate</span><strong id="massFlow">—</strong><small>kg/s</small></div>
+      </div>
+      <p class="warning" id="experiment-warning" hidden></p>
+      <div class="formula-box"><strong>Heat transfer equation</strong><code>Q̇ = ṁ × cₚ × (Tₒ − Tᵢ)</code><code>η = Q̇ / (G × A) × 100%</code><p>The model uses liquid water at approximate constant density and specific heat. Do not treat a transient reading as a certified efficiency rating.</p></div>
+    </div>
+    <button type="button" class="secondary" data-export="experiment">↓ Download result (CSV)</button>
+  </div>
+</div></section>
+</div>
+<section class="method">
+  <p class="section-tag">THE ENGINEERING BEHIND IT</p><h2>Transparent by design.</h2>
+  <div class="method-grid">
+    <article><span class="method-index">01</span><h3>Heat demand</h3><code>Q = m cₚ ΔT / 3600</code><p>Converts the sensible heat required to raise daily water volume from inlet to target temperature into kWh.</p></article>
+    <article><span class="method-index">02</span><h3>Solar potential</h3><code>E = A × H × η</code><p>Collector area × daily irradiation × net efficiency. Useful solar energy is capped by the load; surplus is tracked separately.</p></article>
+    <article><span class="method-index">03</span><h3>Solar fraction</h3><code>f = Qsolar / Qload × 100%</code><p>The share of heat demand supplied by solar energy. Available heat above the target does not count as saved demand.</p></article>
+  </div>
+  <details><summary>Assumptions, limitations and references</summary><p>This is an educational first-order model, not a CFD simulation, certified performance rating, or installation sizing recommendation. Daily solar irradiation is energy per square metre per day; instantaneous irradiance is power per square metre. We use water density ≈ 1 kg/L and specific heat ≈ 4.18 kJ/(kg·K). No hourly dynamics, tank stratification, variable efficiency, freeze protection, pump electricity, or scald protection are modelled. Real systems need professional assessment.</p>
+  <ul><li><a href="https://srd.nist.gov/jpcrdreprint/1.3043575.pdf" target="_blank" rel="noopener">NIST: thermophysical properties of liquid water</a></li><li><a href="https://www1.eere.energy.gov/buildings/publications/pdfs/ush2o/swh_field_performance_report.pdf" target="_blank" rel="noopener">US DOE: solar fraction definition and field performance</a></li><li><a href="https://www.energy.gov/sites/prod/files/2014/01/f7/solar_water_heating_webinar.pdf" target="_blank" rel="noopener">US DOE: solar heat estimation using area, irradiation and efficiency</a></li></ul></details>
+</section>
+</main>
+<footer><div class="shell footer-inner"><span>SolarTherm · v1.0.0</span><span>Open source · MIT · No account, no tracking</span></div></footer>
+<script>
+/* SolarTherm — small, dependency-free thermal energy model. SI-derived units. */
+(function (root, factory) {
+  const model = factory();
+  if (typeof module === 'object' && module.exports) module.exports = model;
+  else root.SolarTherm = model;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+  const CP_KJ = 4.18; // kJ/(kg K), near room temperature
+  const RHO_KG_L = 1;  // approximate liquid-water density
+  const KJ_PER_KWH = 3600;
+  function range(name, value, min, max, exclusiveMin = false) {
+    if (!Number.isFinite(value) || value < min || value > max || (exclusiveMin && value === min)) {
+      throw new RangeError(name + ' must be ' + (exclusiveMin ? 'greater than ' : 'at least ') + min + ' and at most ' + max + '.');
+    }
+    return value;
+  }
+  function daily(p) {
+    const volume = range('Hot water volume (L/day)', p.volume, 0, 100000, true);
+    const inlet = range('Inlet temperature (°C)', p.inlet, 0, 98);
+    const target = range('Target temperature (°C)', p.target, 1, 99);
+    if (target <= inlet) throw new RangeError('Target temperature must exceed inlet temperature.');
+    const area = range('Collector area (m²)', p.area, 0, 10000, true);
+    const sun = range('Daily solar irradiation (kWh/m²/day)', p.sun, 0, 15);
+    const eta = range('Net solar-to-water efficiency (%)', p.eta, 0, 100) / 100;
+    const backupEta = range('Backup heater efficiency (%)', p.backupEta, 1, 100) / 100;
+    const tariff = range('Electricity tariff (₹/kWh)', p.tariff, 0, 1000);
+    const days = range('Days per month', p.days, 1, 31);
+    if (!Number.isInteger(days)) throw new RangeError('Days per month must be a whole number.');
+    const mass = volume * RHO_KG_L;
+    const demand = mass * CP_KJ * (target - inlet) / KJ_PER_KWH;
+    const incident = area * sun;
+    const collected = incident * eta;
+    const used = Math.min(collected, demand);
+    const backup = Math.max(0, demand - used);
+    const excess = Math.max(0, collected - used);
+    const solarFraction = used / demand * 100;
+    const equivalentTemp = Math.min(target, inlet + used * KJ_PER_KWH / (mass * CP_KJ));
+    const requiredArea = sun * eta > 0 ? demand / (sun * eta) : null;
+    const savedElectricity = used / backupEta;
+    const backupElectricity = backup / backupEta;
+    return {demand, incident, collected, used, backup, excess, solarFraction, equivalentTemp, requiredArea,
+      savedElectricity, backupElectricity, monthlyElectricity: savedElectricity * days, monthlySavings: savedElectricity * days * tariff};
+  }
+  function experiment(p) {
+    const flow = range('Water flow (L/min)', p.flow, 0, 100000);
+    const inlet = range('Inlet temperature (°C)', p.inlet, 0, 99);
+    const outlet = range('Outlet temperature (°C)', p.outlet, 0, 99);
+    const area = range('Collector area (m²)', p.area, 0, 10000, true);
+    const irradiance = range('Collector-plane irradiance (W/m²)', p.irradiance, 0, 2000);
+    const deltaT = outlet - inlet;
+    const massFlow = flow * RHO_KG_L / 60;
+    const power = massFlow * CP_KJ * 1000 * deltaT;
+    const incidentPower = area * irradiance;
+    const efficiency = incidentPower > 0 ? power / incidentPower * 100 : null;
+    return {deltaT, massFlow, power, incidentPower, efficiency,
+      warning: efficiency === null ? 'Efficiency is undefined at zero irradiance.' :
+        efficiency > 100 ? 'Efficiency exceeds 100%. Recheck flow, temperature sensors, collector area and irradiance; stored heat or transient conditions can also affect this reading.' :
+        power < 0 ? 'Negative useful power indicates net water cooling in this measurement.' : ''};
+  }
+  return Object.freeze({CP_KJ, RHO_KG_L, daily, experiment});
+});
+
+</script>
+<script>
+(function () {
+  'use strict';
+  const model = window.SolarTherm;
+  const $ = (id) => document.getElementById(id);
+  const formats = new Map();
+  function fmt(value, digits = 2) {
+    if (!formats.has(digits)) formats.set(digits, new Intl.NumberFormat('en-IN', {minimumFractionDigits:digits, maximumFractionDigits:digits}));
+    return formats.get(digits).format(value);
+  }
+  const set = (id, value) => { $(id).textContent = value; };
+  const presets = {
+    home: {volume:150,inlet:25,target:55,area:2,sun:5,eta:40,backupEta:95,tariff:7,days:30},
+    cloudy: {volume:150,inlet:25,target:55,area:2,sun:2,eta:40,backupEta:95,tariff:7,days:30},
+    large: {volume:150,inlet:25,target:55,area:4,sun:5,eta:45,backupEta:95,tariff:7,days:30}
+  };
+  const states = {};
+  const units = {
+    daily: {volume:'L/day',inlet:'deg C',target:'deg C',area:'m2',sun:'kWh/m2/day',eta:'%',backupEta:'%',tariff:'INR/kWh',days:'days',demand:'kWh thermal/day',incident:'kWh solar/day',collected:'kWh thermal/day',used:'kWh thermal/day',backup:'kWh thermal/day',excess:'kWh thermal/day',solarFraction:'%',equivalentTemp:'deg C',requiredArea:'m2',savedElectricity:'kWh electric/day',backupElectricity:'kWh electric/day',monthlyElectricity:'kWh electric/month',monthlySavings:'INR/month'},
+    experiment: {flow:'L/min',inlet:'deg C',outlet:'deg C',area:'m2',irradiance:'W/m2',deltaT:'deg C',massFlow:'kg/s',power:'W thermal',incidentPower:'W solar',efficiency:'%',warning:'note'}
+  };
+  function parameters(mode) {
+    const inputs = $(mode+'-form').querySelectorAll('input');
+    const result = {};
+    for (const element of inputs) {
+      if (element.value.trim() === '' || !Number.isFinite(element.valueAsNumber)) {
+        throw new RangeError(element.name + ': enter a valid number.');
+      }
+      if (!element.checkValidity()) throw new RangeError(element.name + ': enter a value within the allowed range.');
+      result[element.name] = element.valueAsNumber;
+    }
+    return result;
+  }
+  function mark(mode, text, stale) {
+    set(mode+'-status',text);
+    $(mode+'-status').classList.toggle('stale',stale);
+    document.querySelector('[data-export="'+mode+'"]').disabled = stale;
+  }
+  function renderDaily(r) {
+    set('solarFraction',fmt(r.solarFraction,1)+'%');
+    $('coverage-ring').style.setProperty('--progress',r.solarFraction+'%');
+    set('coverage-summary',r.backup === 0 ? 'Full daily heat demand covered' : fmt(r.solarFraction,1)+'% of the heat load');
+    set('coverage-note',r.backup === 0 ? 'No backup heat is required in this estimate.' : 'Remaining demand requires backup heat.');
+    for(const id of ['demand','used','backup','equivalentTemp']) set(id,fmt(r[id],id==='equivalentTemp'?1:2));
+    $('solar-bar').style.width = r.solarFraction+'%';
+    $('backup-bar').style.width = (100-r.solarFraction)+'%';
+    set('balance-caption','Approx. '+fmt(r.used,3)+' kWh solar + '+fmt(r.backup,3)+' kWh backup = '+fmt(r.demand,3)+' kWh demand');
+    for (const id of ['incident','collected','excess','backupElectricity']) set(id,fmt(r[id])+' kWh/day');
+    set('requiredArea',r.requiredArea===null?'Not attainable':fmt(r.requiredArea)+' m²');
+    set('monthlySavings','₹'+fmt(r.monthlySavings,0));
+    set('monthlyElectricity',fmt(r.monthlyElectricity,1)+' kWh electricity avoided per equivalent month');
+  }
+  function renderExperiment(r) {
+    set('efficiency',r.efficiency===null?'N/A':fmt(r.efficiency,1)+'%');
+    for(const id of ['power','incidentPower','deltaT','massFlow']) set(id,fmt(r[id],id==='massFlow'?4:(id==='deltaT'?1:0)));
+    set('experiment-warning',r.warning);
+    $('experiment-warning').hidden = !r.warning;
+  }
+  function calculate(mode) {
+    const error = $(mode+'-error');
+    try {
+      const p = parameters(mode);
+      const r = model[mode](p);
+      states[mode] = {p,r};
+      if(mode==='daily') renderDaily(r); else renderExperiment(r);
+      $(mode+'-output').hidden = false;
+      error.hidden = true;
+      mark(mode,'Calculated',false);
+    } catch(e) {
+      delete states[mode];
+      error.textContent = e.message;
+      error.hidden = false;
+      $(mode+'-output').hidden = true;
+      mark(mode,'Check inputs',true);
+    }
+  }
+  function exportCSV(mode) {
+    const state = states[mode];
+    if (!state) return;
+    const quote = value => '"'+String(value===null?'N/A':value).replaceAll('"','""')+'"';
+    const rows = [['section','parameter','value','unit'],...Object.entries(state.p).map(([k,v])=>['input',k,v,units[mode][k]||'']),...Object.entries(state.r).map(([k,v])=>['result',k,v,units[mode][k]||''])];
+    const blob = new Blob(['\uFEFF'+rows.map(row=>row.map(quote).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href=url; a.download='solartherm-'+mode+'.csv';
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  function switchTab(mode,focus=false) {
+    document.querySelectorAll('[data-mode]').forEach(tab=>{
+      const selected = tab.dataset.mode===mode;
+      tab.setAttribute('aria-selected',String(selected));
+      tab.tabIndex = selected?0:-1;
+      $(tab.dataset.mode+'-panel').hidden = !selected;
+      if(selected && focus) tab.focus();
+    });
+  }
+  for(const mode of ['daily','experiment']) {
+    const form = $(mode+'-form');
+    form.addEventListener('submit',e=>{e.preventDefault();calculate(mode);});
+    form.addEventListener('input',()=>{
+      delete states[mode];
+      $(mode+'-error').hidden=true;
+      $(mode+'-output').hidden=true;
+      mark(mode,'Recalculate',true);
+    });
+    document.querySelector('[data-reset="'+mode+'"]').addEventListener('click',()=>{form.reset();calculate(mode);});
+    document.querySelector('[data-export="'+mode+'"]').addEventListener('click',()=>exportCSV(mode));
+    calculate(mode);
+  }
+  document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{
+    const p=presets[button.dataset.preset];
+    Object.entries(p).forEach(([k,v])=>{$('daily-form').elements[k].value=v});
+    calculate('daily');
+  }));
+  document.querySelectorAll('[data-mode]').forEach(tab=>{
+    tab.addEventListener('click',()=>switchTab(tab.dataset.mode));
+    tab.addEventListener('keydown',e=>{
+      if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){
+        e.preventDefault();
+        const mode=e.key==='Home'?'daily':e.key==='End'?'experiment':tab.dataset.mode==='daily'?'experiment':'daily';
+        switchTab(mode,true);
+      }
+    });
+  });
+})();
+
+</script>
+</body></html>
